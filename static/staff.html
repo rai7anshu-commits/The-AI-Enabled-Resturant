@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><title>Staff redeem</title><meta name="description" content="Staff page to redeem guest reward codes."><meta name="robots" content="noindex"></head><body><main>
+<h2>Redeem a code</h2><form id="f" class="card"><label>Staff PIN<input id="p" type="password" required></label><label>Guest code<input id="c" required></label><button class="btn">Redeem</button></form><div id="msg" role="status"></div>
+</main><script src="/app.js"></script><script>
+$('#f').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/redeem',{code:$('#c').value},{'X-Staff-Pin':$('#p').value});say(r.name+' redeemed. Points: '+r.points,1)}catch(x){say(x.message)}};
+</script></body></html>

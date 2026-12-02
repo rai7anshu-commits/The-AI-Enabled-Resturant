@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><title>How was your meal?</title><meta name="description" content="Tell us how your meal was."></head><body><main>
+<h2>Order received. Enjoy your meal!</h2><p>After you eat, tell us how it was.</p>
+<form id="f" class="card"><label>Rating<select id="r"><option value="5">5 – Loved it</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></label><label>Comments<textarea id="t" rows="3"></textarea></label><button class="btn">Send</button></form>
+<div id="msg" role="status"></div><a id="rv" class="btn" hidden target="_blank" rel="noopener">Leave a Google review</a>
+</main><script src="/app.js"></script><script>
+$('#f').onsubmit=async e=>{e.preventDefault();const r=+$('#r').value;try{await api('/api/feedback',{cust:localStorage.cust,rating:r,note:$('#t').value});say('Thank you for your feedback!',1);if(r>=4&&cfg.review){$('#rv').href=cfg.review;$('#rv').hidden=false}}catch(x){say(x.message)}};
+</script></body></html>

@@ -1,0 +1,8 @@
+[
+{"id":1,"name":"Grilled Lemon Chicken","price":420,"cat":"Mains","desc":"Grilled chicken breast, lemon herb marinade, sautéed vegetables.","tags":["chicken","gluten-free"],"allergens":["none"]},
+{"id":2,"name":"Butter Chicken","price":460,"cat":"Mains","desc":"Chicken in creamy tomato gravy.","tags":["chicken"],"allergens":["dairy","nuts"]},
+{"id":3,"name":"Crispy Chicken Wings","price":340,"cat":"Starters","desc":"Fried wings, spicy glaze.","tags":["chicken"],"allergens":["gluten"]},
+{"id":4,"name":"Paneer Tikka","price":320,"cat":"Starters","desc":"Charred paneer with mint chutney.","tags":["vegetarian","gluten-free"],"allergens":["dairy"]},
+{"id":5,"name":"Wild Mushroom Risotto","price":390,"cat":"Mains","desc":"Creamy arborio rice, mushrooms, parmesan.","tags":["vegetarian","gluten-free"],"allergens":["dairy"]},
+{"id":6,"name":"Chocolate Lava Cake","price":240,"cat":"Desserts","desc":"Warm chocolate centre, vanilla ice cream.","tags":["vegetarian"],"allergens":["gluten","dairy","eggs"]}
+]

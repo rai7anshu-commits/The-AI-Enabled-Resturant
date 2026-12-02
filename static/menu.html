@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><title>AI menu and ordering</title><meta name="description" content="Ask our AI menu about dishes and allergens, then order from your table."></head><body><main>
+<h2>Ask the menu</h2><div class="card"><div class="chat" id="ch" aria-live="polite"></div><form id="cf"><input id="q" placeholder="Do you have any chicken dishes?" required><button class="btn">Ask</button></form></div>
+<div id="msg" role="status"></div><div class="card" id="list"></div><button class="btn" id="ord">Place order (<span id="n">0</span>)</button>
+</main><script src="/app.js"></script><script>
+let H=[],cart=[],M=[];const add=(t,c)=>$('#ch').insertAdjacentHTML('beforeend',`<div class="b ${c}"></div>`)||($('#ch').lastChild.textContent=t,$('#ch').scrollTop=1e9);
+add('Hi! Ask me anything about the menu.','a');
+api('/api/menu').then(m=>{M=m;$('#list').innerHTML=m.map(i=>`<div class="item"><div><b>${i.name}</b> · ₹${i.price}<br><small>${i.desc}</small></div><button class="btn o" data-i="${i.id}">Add</button></div>`).join('');
+$('#list').onclick=e=>{const i=+e.target.dataset.i;if(i){cart.push(i);$('#n').textContent=cart.length;say('Added to your order.',1)}}}).catch(e=>say(e.message));
+$('#cf').onsubmit=async e=>{e.preventDefault();const q=$('#q').value;add(q,'u');$('#q').value='';try{const r=await api('/api/chat',{message:q,history:H});H.push({role:'user',content:q},{role:'assistant',content:r.reply});add(r.reply,'a')}catch(x){add(x.message,'a')}};
+$('#ord').onclick=async()=>{try{await api('/api/order',{items:cart,table:sessionStorage.table,cust:localStorage.cust});location='/feedback.html'}catch(x){say(x.message)}};
+</script></body></html>

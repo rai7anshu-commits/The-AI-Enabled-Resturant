@@ -1,0 +1,13 @@
+const $=s=>document.querySelector(s);
+const api=async(u,b,h={})=>{try{const r=await fetch(u,b?{method:'POST',headers:{'Content-Type':'application/json',...h},body:JSON.stringify(b)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||'Something went wrong.');return j}catch(e){throw new Error(e instanceof TypeError?'No connection. Please try again.':e.message)}};
+const say=(m,ok)=>{const e=$('#msg');e.textContent=m;e.className=ok?'ok':'bad'};
+const qs=new URLSearchParams(location.search);
+if(qs.get('t'))sessionStorage.table=qs.get('t');if(qs.get('ref'))sessionStorage.ref=qs.get('ref');
+document.body.insertAdjacentHTML('afterbegin','<canvas id="bg" aria-hidden="true"></canvas><header><a class="logo" id="lg" href="/">…</a><button id="burger" aria-label="Menu" aria-expanded="false">Menu</button><nav id="nav"><a href="/">Rewards</a><a href="/menu.html">Menu</a></nav></header>');
+document.body.insertAdjacentHTML('beforeend','<footer id="ft"></footer>');
+$('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+api('/api/config').then(c=>{$('#lg').textContent=c.name;$('#ft').innerHTML=`<p><a href="/">Home</a><a href="/menu.html">Menu</a>${c.phone?`<a href="tel:${c.phone.replace(/[^+\d]/g,'')}">${c.phone}</a>`:''}${c.email?`<a href="mailto:${c.email}">${c.email}</a>`:''}</p><p>© ${new Date().getFullYear()} ${c.name}. All rights reserved.</p>`;window.cfg=c}).catch(()=>{});
+(()=>{const cv=$('#bg'),x=cv.getContext('2d'),P=[];let W,H,mx=-999,my=-999;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener('resize',rs);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});const cs=['#f5efe2','#ff9ec4','#7fe3d0','#ffd27f'];
+for(let i=0;i<110;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,s:.1+Math.random()*.4,c:cs[i%4],o:0,p:0});
+const f=()=>{x.clearRect(0,0,W,H);for(const p of P){p.y-=p.s;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<140){p.o+=dx/d*(140-d)*.02;p.p+=dy/d*(140-d)*.02}p.o*=.92;p.p*=.92;x.globalAlpha=d<140?1:.6;x.shadowBlur=14;x.shadowColor=p.c;x.fillStyle=p.c;x.beginPath();x.arc(p.x+p.o,p.y+p.p,p.r,0,7);x.fill()}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(f)};f()})();

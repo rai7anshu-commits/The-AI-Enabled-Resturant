@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><title>Free appetizer on your next visit</title><meta name="description" content="Scan, join and get a free appetizer on your next visit. Then chat with our AI menu."></head><body><main>
+<h1>One scan.<br>A table that remembers you.</h1>
+<div id="offer"><p>Would you like a free appetizer on your next visit?</p><button class="btn" id="yes">Yes, please</button><a class="btn o" href="/menu.html">No thanks, show menu</a></div>
+<form id="f" class="card" hidden><label>Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Birthday<input name="bday" type="date" required></label>
+<label class="ck"><input type="checkbox" name="consent"> I agree to receive texts and emails with offers. Reply STOP anytime.</label><button class="btn" type="submit">Get my code</button></form>
+<div id="msg" role="status"></div>
+<div id="done" class="card" hidden><p>Your free appetizer code</p><div class="code" id="code"></div><p id="exp"></p><a class="btn" href="/menu.html">Open the menu</a></div>
+</main><script src="/app.js"></script><script>
+$('#yes').onclick=()=>{$('#offer').hidden=true;$('#f').hidden=false};
+$('#f').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.consent=e.target.consent.checked;d.ref=sessionStorage.ref||null;
+try{const r=await api('/api/join',d);localStorage.cust=r.id;$('#f').hidden=true;$('#done').hidden=false;$('#code').textContent=r.code;$('#exp').textContent='Valid until '+r.expires+'. We also texted it to you.';say('You are in! Your reward is ready.',1)}catch(x){say(x.message)}};
+</script></body></html>
